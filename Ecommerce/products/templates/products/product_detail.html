@@ -1,36 +1,245 @@
 {% extends 'base.html' %}
-{% block content %}
-<div class="container py-5">
-    <div class="row">
-        <div class="col-md-6">
-            {% if product.image %}
-             <img src="{{ product.image.url }}"
-              class="img-fluid rounded shadow">
-            {% else %}
-            <div class="alert alert-secondary">
-                No Image Available
-           </div>
-           {% endif %}
-           
-        </div>
-        <div class="col-md-6">
-            <h2 >{{product.name}}</h2>
-            <p class="text-muted">Brand:{{product.brand}}</p>
-            <h3 class="text-primary">Rs.{{product.price}}</h3>
-            <p>{{product.description}}</p>
-            <p><strong>Stock:</strong>
-                {{product.stock}}
-            </p>
-            <div class="d-grid gap-2 mt-4">
-                <a href="{% url 'add_to_cart' product.id %}" class="btn gradient-btn">
-                    Add To Cart 
-                </a>
-                <a href="{% url 'order_now' product.id %}" class="btn btn-outline-primary">
-                    Order Now 
-                </a>
-            </div>
-        </div>
-    </div>
-</div>
-{% endblock %}
 
+{% block content %}
+
+<style>
+
+/* MAIN WRAPPER */
+.product-detail-wrapper {
+    max-width: 1100px;
+    margin: auto;
+    padding-top: 40px;
+    padding-bottom: 45px;
+}
+
+/* PRODUCT CARD */
+.product-detail-card {
+    background: white;
+    border: none;
+    border-radius: 18px;
+    padding: 30px;
+    box-shadow: 0 5px 20px rgba(0,0,0,.07);
+}
+
+/* PRODUCT IMAGE */
+.product-image-box {
+    background: #f8f9fc;
+    border-radius: 15px;
+    min-height: 380px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 25px;
+}
+
+.product-detail-image {
+    width: 100%;
+    height: 330px;
+    object-fit: contain;
+}
+
+/* PRODUCT DETAILS */
+.product-name {
+    color: #29264b;
+    font-size: 29px;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.product-brand {
+    color: #888;
+    font-size: 14px;
+    margin-bottom: 18px;
+}
+
+.product-price {
+    color: #3f51b5;
+    font-size: 27px;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+.product-description {
+    color: #666;
+    font-size: 14px;
+    line-height: 1.8;
+    margin-bottom: 22px;
+    white-space: pre-line;
+}
+
+/* STOCK */
+.stock-box {
+    background: #f4f5fb;
+    border-radius: 9px;
+    padding: 12px 15px;
+    font-size: 14px;
+    color: #444;
+    margin-bottom: 20px;
+}
+
+/* BUTTONS */
+.detail-cart-btn {
+    background: linear-gradient(45deg,#ff6b6b,#3f51b5);
+    color: white;
+    border: none;
+    border-radius: 9px;
+    padding: 12px;
+    font-size: 14px;
+    font-weight: 600;
+    transition: .3s;
+}
+
+.detail-cart-btn:hover {
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(63,81,181,.25);
+}
+
+.detail-order-btn {
+    background: linear-gradient(45deg,#3f51b5,#6a5acd);
+    color: white;
+    border: none;
+    border-radius: 9px;
+    padding: 12px;
+    font-size: 14px;
+    font-weight: 600;
+    transition: .3s;
+}
+
+.detail-order-btn:hover {
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(63,81,181,.25);
+}
+
+/* EMPTY IMAGE */
+.no-image {
+    color: #999;
+    font-size: 14px;
+}
+
+/* RESPONSIVE */
+@media(max-width: 767px) {
+
+    .product-detail-wrapper {
+        padding-top: 20px;
+    }
+
+    .product-detail-card {
+        padding: 18px;
+    }
+
+    .product-image-box {
+        min-height: 270px;
+        margin-bottom: 25px;
+    }
+
+    .product-detail-image {
+        height: 240px;
+    }
+
+    .product-name {
+        font-size: 24px;
+    }
+
+    .product-price {
+        font-size: 24px;
+    }
+
+}
+
+</style>
+
+
+<div class="container product-detail-wrapper">
+
+    <div class="product-detail-card">
+
+        <div class="row align-items-center">
+
+            <!-- PRODUCT IMAGE -->
+
+            <div class="col-md-6">
+
+                <div class="product-image-box">
+
+                    {% if product.image %}
+
+                        <img src="{{ product.image.url }}"
+                             class="product-detail-image"
+                             alt="{{ product.name }}">
+
+                    {% else %}
+
+                        <div class="no-image">
+                            No Image Available
+                        </div>
+
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+
+            <!-- PRODUCT INFORMATION -->
+
+            <div class="col-md-6">
+
+                <h2 class="product-name">
+                    {{ product.name }}
+                </h2>
+
+                <p class="product-brand">
+                    Brand: {{ product.brand }}
+                </p>
+
+                <h3 class="product-price">
+                    ₹{{ product.price }}
+                </h3>
+
+
+                <p class="product-description">
+                    {{ product.description }}
+                </p>
+
+
+                <!-- STOCK INFORMATION -->
+
+                <div class="stock-box">
+
+                    <strong>Stock:</strong>
+                    {{ product.stock }} available
+
+                </div>
+
+
+                <!-- ACTION BUTTONS -->
+
+                <div class="d-grid gap-3 mt-4">
+
+                    <a href="{% url 'add_to_cart' product.id %}"
+                       class="btn detail-cart-btn">
+
+                        🛒 Add To Cart
+
+                    </a>
+
+                    <a href="{% url 'order_now' product.id %}"
+                       class="btn detail-order-btn">
+
+                        ⚡ Order Now
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

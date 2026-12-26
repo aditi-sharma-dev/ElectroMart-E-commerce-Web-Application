@@ -1,94 +1,250 @@
 {% extends 'base.html' %}
 {% block content %}
 
-<div class="container py-3">
+<style>
 
-<div class="row justify-content-center">
+/* CHECKOUT WRAPPER */
+.checkout-wrapper {
+    max-width: 650px;
+    margin: auto;
+    padding-top: 30px;
+    padding-bottom: 40px;
+}
 
-    <div class="col-md-6">
+/* CHECKOUT CARD */
+.checkout-card {
+    background: white;
+    border: none;
+    border-radius: 17px;
+    padding: 30px 35px;
+    box-shadow: 0 5px 22px rgba(0,0,0,.07);
+}
 
-        <div class="card shadow border-0 rounded-4 p-4">
+/* HEADING */
+.checkout-heading {
+    color: #3f51b5;
+    font-size: 27px;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 7px;
+}
 
-            <h2 class="text-center mb-4 text-primary">
+.checkout-subtitle {
+    color: #888;
+    font-size: 13px;
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+/* FORM LABEL */
+.form-label {
+    color: #444;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 7px;
+}
+
+/* INPUTS */
+.form-control {
+    border: 1px solid #e2e2ed;
+    border-radius: 9px;
+    font-size: 13px;
+    padding: 10px 13px;
+}
+
+input.form-control {
+    height: 43px;
+}
+
+.form-control:focus {
+    border-color: #7b2ff7;
+    box-shadow: 0 0 0 3px rgba(123,47,247,.10);
+}
+
+textarea.form-control {
+    resize: vertical;
+}
+
+/* PLACE ORDER BUTTON */
+.place-order-btn {
+    background: linear-gradient(45deg,#ff6b6b,#3f51b5);
+    color: white;
+    border: none;
+    border-radius: 9px;
+    padding: 12px;
+    font-size: 14px;
+    font-weight: 600;
+    transition: .3s;
+}
+
+.place-order-btn:hover {
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 7px 17px rgba(63,81,181,.25);
+}
+
+/* RESPONSIVE */
+@media(max-width: 576px) {
+
+    .checkout-wrapper {
+        padding-top: 20px;
+    }
+
+    .checkout-card {
+        padding: 23px 18px;
+    }
+
+    .checkout-heading {
+        font-size: 24px;
+    }
+
+}
+
+</style>
+
+
+<div class="container">
+
+    <div class="checkout-wrapper">
+
+        <div class="checkout-card">
+
+            <!-- HEADING -->
+
+            <h2 class="checkout-heading">
                 Checkout
             </h2>
 
+            <p class="checkout-subtitle">
+                Enter your delivery details to place your order.
+            </p>
+
+
+            <!-- CHECKOUT FORM -->
+
             <form method="POST">
+
                 {% csrf_token %}
 
+
+                <!-- FULL NAME -->
+
                 <div class="mb-3">
-                    <label class="form-label fw-semibold">
+
+                    <label class="form-label">
                         Full Name
                     </label>
+
                     <input type="text"
                            name="name"
                            class="form-control"
+                           placeholder="Enter your full name"
                            value="{{ request.user.first_name }}"
                            required>
+
                 </div>
 
+
+                <!-- PHONE NUMBER -->
+
                 <div class="mb-3">
-                    <label class="form-label fw-semibold">
+
+                    <label class="form-label">
                         Phone Number
                     </label>
+
                     <input type="tel"
-                    name="phone"
-                    class="form-control"
-                    value="{{ profile.phone }}"
-                    pattern="[0-9]{10}"
-                    maxlength="10"
-                    required>
-                    
+                           name="phone"
+                           class="form-control"
+                           placeholder="Enter 10-digit phone number"
+                           value="{{ profile.phone }}"
+                           pattern="[0-9]{10}"
+                           maxlength="10"
+                           required>
+
                 </div>
 
+
+                <!-- ADDRESS -->
+
                 <div class="mb-3">
-                    <label class="form-label fw-semibold">
+
+                    <label class="form-label">
                         Address
                     </label>
+
                     <textarea name="address"
                               class="form-control"
                               rows="3"
+                              placeholder="Enter your complete delivery address"
                               required>{{ profile.address }}</textarea>
+
                 </div>
 
+
+                <!-- CITY -->
+
                 <div class="mb-3">
-                    <label class="form-label fw-semibold">
+
+                    <label class="form-label">
                         City
                     </label>
+
                     <input type="text"
                            name="city"
                            class="form-control"
-                            value="{{ profile.city }}"
+                           placeholder="Enter city"
+                           value="{{ profile.city }}"
                            required>
+
                 </div>
 
+
+                <!-- STATE -->
+
                 <div class="mb-3">
-                    <label class="form-label fw-semibold">
+
+                    <label class="form-label">
                         State
                     </label>
+
                     <input type="text"
                            name="state"
                            class="form-control"
-                            value="{{profile.state}}"
+                           placeholder="Enter state"
+                           value="{{ profile.state }}"
                            required>
+
                 </div>
+
+
+                <!-- PINCODE -->
 
                 <div class="mb-4">
-                    <label class="form-label fw-semibold">
+
+                    <label class="form-label">
                         Pincode
                     </label>
+
                     <input type="text"
-                        name="pincode"
-                        class="form-control"
-                         value="{{ profile.pincode }}"
-                        pattern="[0-9]{6}"
-                        maxlength="6"
-                        required>
+                           name="pincode"
+                           class="form-control"
+                           placeholder="Enter 6-digit pincode"
+                           value="{{ profile.pincode }}"
+                           pattern="[0-9]{6}"
+                           maxlength="6"
+                           required>
+
                 </div>
 
+
+                <!-- PLACE ORDER -->
+
                 <button type="submit"
-                        class="btn btn-primary w-100 py-2">
-                    Place Order
+                        class="btn place-order-btn w-100">
+
+                    Place Order →
+
                 </button>
 
             </form>
@@ -96,9 +252,6 @@
         </div>
 
     </div>
-
-</div>
-
 
 </div>
 

@@ -1,99 +1,210 @@
+
 {% extends 'base.html' %}
 
 {% block content %}
 
-<div class="container py-5">
+<style>
 
-<div class="row justify-content-center">
-    <div class="col-md-8">
+    .profile-wrapper {
+        max-width: 850px;
+        margin: auto;
+    }
 
-        <div class="card p-4">
+    .profile-card {
+        background: #fff;
+        border: none;
+        border-radius: 16px;
+        padding: 30px;
+        box-shadow: 0 5px 22px rgba(40, 30, 90, 0.07);
+    }
 
-            <h3 class="fw-bold mb-4">My Profile</h3>
+    .profile-heading {
+        font-size: 25px;
+        font-weight: 700;
+        color: #29264b;
+        margin-bottom: 5px;
+    }
+
+    .profile-subtitle {
+        color: #888;
+        font-size: 12px;
+        margin-bottom: 25px;
+    }
+
+    .section-heading {
+        font-size: 16px;
+        font-weight: 700;
+        color: #3f51b5;
+        margin-bottom: 18px;
+    }
+
+    .info-box {
+        background: #f8f8fc;
+        border: 1px solid #eeeef5;
+        border-radius: 10px;
+        padding: 13px 15px;
+        height: 100%;
+        transition: 0.3s;
+    }
+
+    .info-box:hover {
+        border-color: #d9c7fa;
+        background: #faf8ff;
+    }
+
+    .info-label {
+        display: block;
+        color: #888;
+        font-size: 11px;
+        margin-bottom: 5px;
+    }
+
+    .info-value {
+        color: #333;
+        font-size: 13px;
+        font-weight: 600;
+        margin-bottom: 0;
+        word-break: break-word;
+    }
+
+    .profile-divider {
+        border-color: #eee;
+        margin: 22px 0;
+    }
+
+    @media(max-width: 576px) {
+        .profile-card {
+            padding: 20px 16px;
+        }
+
+        .profile-heading {
+            font-size: 22px;
+        }
+    }
+
+</style>
+
+<div class="container py-4">
+
+    <div class="profile-wrapper">
+
+        <div class="profile-card">
+
+            <!-- Profile Heading -->
+
+            <h3 class="profile-heading">
+                My Profile
+            </h3>
+
+            <p class="profile-subtitle">
+                View and manage your account information.
+            </p>
+
 
             <!-- Account Information -->
-            <h5 class="fw-bold">Account Information</h5>
 
-            <div class="row mt-3">
+            <h5 class="section-heading">
+                👤 Account Information
+            </h5>
 
-                <div class="col-md-6 mb-3">
-                    <small class="text-muted">Full Name</small>
-                    <p class="fw-semibold mb-0">
-                        {{ request.user.first_name }}
-                    </p>
+            <div class="row g-3">
+
+                <div class="col-md-6">
+                    <div class="info-box">
+                        <small class="info-label">Full Name</small>
+                        <p class="info-value">
+                            {{ request.user.first_name|default:"Not added" }}
+                        </p>
+                    </div>
                 </div>
 
-                <div class="col-md-6 mb-3">
-                    <small class="text-muted">Username</small>
-                    <p class="fw-semibold mb-0">
-                        @{{ request.user.username }}
-                    </p>
-                </div>
-
-                <div class="col-md-12 mb-3">
-                    <small class="text-muted">Email</small>
-                    <p class="fw-semibold mb-0">
-                        {{ request.user.email }}
-                    </p>
+                <div class="col-md-6">
+                    <div class="info-box">
+                        <small class="info-label">Email Address</small>
+                        <p class="info-value">
+                            {{ request.user.email|default:"Not added" }}
+                        </p>
+                    </div>
                 </div>
 
             </div>
 
-            <hr>
+
+            <hr class="profile-divider">
+
 
             <!-- Contact Information -->
-            <h5 class="fw-bold">Contact Information</h5>
 
-            <div class="row mt-3">
+            <h5 class="section-heading">
+                📞 Contact Information
+            </h5>
 
-                <div class="col-md-6 mb-3">
-                    <small class="text-muted">Phone Number</small>
-                    <p class="fw-semibold mb-0">
-                        {{ profile.phone|default:"Not added" }}
-                    </p>
-                </div>
+            <div class="row g-3">
 
-                <div class="col-md-6 mb-3">
-                    <small class="text-muted">City</small>
-                    <p class="fw-semibold mb-0">
-                        {{ profile.city|default:"Not added" }}
-                    </p>
-                </div>
-
-                <div class="col-md-6 mb-3">
-                    <small class="text-muted">State</small>
-                    <p class="fw-semibold mb-0">
-                        {{ profile.state|default:"Not added" }}
-                    </p>
-                </div>
-
-                <div class="col-md-6 mb-3">
-                    <small class="text-muted">Pincode</small>
-                    <p class="fw-semibold mb-0">
-                        {{ profile.pincode|default:"Not added" }}
-                    </p>
-                </div>
-
-                <div class="col-md-12 mb-3">
-                    <small class="text-muted">Address</small>
-                    <p class="fw-semibold mb-0">
-                        {{ profile.address|default:"Not added" }}
-                    </p>
+                <div class="col-md-6">
+                    <div class="info-box">
+                        <small class="info-label">Phone Number</small>
+                        <p class="info-value">
+                            {{ profile.phone|default:"Not added" }}
+                        </p>
+                    </div>
                 </div>
 
             </div>
 
-            <div class="text-end mt-3">
-                <a href="{% url 'edit_profile' %}"
-                   class="btn gradient-btn px-4">
-                    Edit Profile
-                </a>
+
+            <hr class="profile-divider">
+
+
+            <!-- Address Information -->
+
+            <h5 class="section-heading">
+                📍 Address Information
+            </h5>
+
+            <div class="row g-3">
+
+                <div class="col-md-12">
+                    <div class="info-box">
+                        <small class="info-label">Address</small>
+                        <p class="info-value">
+                            {{ profile.address|default:"Not added" }}
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="info-box">
+                        <small class="info-label">City</small>
+                        <p class="info-value">
+                            {{ profile.city|default:"Not added" }}
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="info-box">
+                        <small class="info-label">State</small>
+                        <p class="info-value">
+                            {{ profile.state|default:"Not added" }}
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="info-box">
+                        <small class="info-label">Pincode</small>
+                        <p class="info-value">
+                            {{ profile.pincode|default:"Not added" }}
+                        </p>
+                    </div>
+                </div>
+
             </div>
 
         </div>
 
     </div>
-</div>
 
 </div>
 

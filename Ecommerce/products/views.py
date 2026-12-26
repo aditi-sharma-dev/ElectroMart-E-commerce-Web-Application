@@ -51,7 +51,6 @@ def order_now(request,product_id):
     cart,created=Cart.objects.get_or_create(user=request.user)
     cart_item,created=CartItem.objects.get_or_create(cart=cart,product=product)
     if not created:
-    
         if cart_item.quantity<product.stock:
             cart_item.quantity+=1
           

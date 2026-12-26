@@ -2,55 +2,321 @@
 {% load static %}
 {% block content %}
 
-<div class="container py-5">
+<style>
+
+/* MAIN LAYOUT */
+.products-wrapper {
+    padding-top: 35px;
+    padding-bottom: 45px;
+}
+
+/* SIDEBAR CARDS */
+.sidebar-card {
+    border: none;
+    border-radius: 14px;
+    background: white;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 15px rgba(0,0,0,.06);
+}
+
+.sidebar-title {
+    font-size: 17px;
+    font-weight: 700;
+    color: #29264b;
+    margin-bottom: 17px;
+}
+
+/* SEARCH */
+.search-input {
+    height: 43px;
+    border-radius: 8px;
+    font-size: 13px;
+    border: 1px solid #e2e2ed;
+}
+
+.search-input:focus {
+    border-color: #7b2ff7;
+    box-shadow: 0 0 0 3px rgba(123,47,247,.10);
+}
+
+.search-btn {
+    background: linear-gradient(45deg,#ff6b6b,#3f51b5);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 10px;
+    transition: .3s;
+}
+
+.search-btn:hover {
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 14px rgba(63,81,181,.22);
+}
+
+/* CATEGORY LIST */
+.category-list .list-group-item {
+    border: none;
+    border-bottom: 1px solid #f0f0f5;
+    padding: 12px 5px;
+    background: transparent;
+}
+
+.category-list .list-group-item:last-child {
+    border-bottom: none;
+}
+
+.category-list a {
+    color: #666;
+    font-size: 13px;
+    font-weight: 500;
+    transition: .2s;
+}
+
+.category-list a:hover {
+    color: #7b2ff7;
+    padding-left: 5px;
+}
+
+/* PRODUCT HEADING */
+.products-heading {
+    font-size: 27px;
+    font-weight: 700;
+    color: #29264b;
+}
+
+.product-count {
+    background: linear-gradient(45deg,#ff6b6b,#3f51b5);
+    color: white;
+    padding: 8px 15px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* PRODUCT CARD */
+.product-card {
+    border: none;
+    border-radius: 15px;
+    overflow: hidden;
+    background: white;
+    box-shadow: 0 4px 13px rgba(0,0,0,.07);
+    transition: .3s;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 22px rgba(63,81,181,.13);
+}
+
+.product-image {
+    height: 190px;
+    width: 100%;
+    object-fit: contain;
+    padding: 14px;
+    background: #f8f9fc;
+}
+
+.no-image {
+    height: 190px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f8f9fc;
+    color: #999;
+    font-size: 13px;
+}
+
+.product-card .card-body {
+    padding: 17px;
+}
+
+.product-name {
+    font-size: 16px;
+    font-weight: 700;
+    color: #29264b;
+    margin-bottom: 6px;
+}
+
+.product-brand {
+    color: #888;
+    font-size: 13px;
+    margin-bottom: 10px;
+}
+
+.product-price {
+    color: #3f51b5;
+    font-size: 19px;
+    font-weight: 700;
+    margin-bottom: 0;
+}
+
+/* BUTTONS */
+.btn-cart {
+    background: linear-gradient(45deg,#ff6b6b,#3f51b5);
+    color: white;
+    font-size: 13px;
+    font-weight: 600;
+    border: none;
+    border-radius: 8px;
+    padding: 9px;
+    transition: .3s;
+}
+
+.btn-cart:hover {
+    transform: translateY(-2px);
+    color: white;
+    box-shadow: 0 5px 14px rgba(63,81,181,.25);
+}
+
+.btn-order {
+    background: linear-gradient(45deg,#3f51b5,#6a5acd);
+    color: white;
+    font-size: 13px;
+    font-weight: 600;
+    border: none;
+    border-radius: 8px;
+    padding: 9px;
+    transition: .3s;
+}
+
+.btn-order:hover {
+    transform: translateY(-2px);
+    color: white;
+    box-shadow: 0 5px 14px rgba(63,81,181,.25);
+}
+
+/* EMPTY STATE */
+.empty-products {
+    background: white;
+    padding: 45px 15px;
+    border-radius: 14px;
+    color: #888;
+    box-shadow: 0 4px 13px rgba(0,0,0,.05);
+}
+
+/* RESPONSIVE */
+@media(max-width: 767px) {
+
+    .products-wrapper {
+        padding-top: 20px;
+    }
+
+    .products-heading {
+        font-size: 23px;
+    }
+
+    .product-image {
+        height: 165px;
+    }
+
+}
+
+</style>
+
+
+<div class="container products-wrapper">
 
     <div class="row">
 
         <!-- SIDEBAR -->
+
         <div class="col-md-3">
 
-            <div class="card p-3 mb-4">
-                <h5>Search Products</h5>
+            <!-- SEARCH -->
+
+            <div class="sidebar-card">
+
+                <h5 class="sidebar-title">
+                    🔍 Search Products
+                </h5>
 
                 <form method="GET">
-                    <input type="text" name="q" class="form-control" placeholder="Search Products">
-                    <button class="btn btn-primary w-100 mt-3">Search</button>
+
+                    <input type="text"
+                           name="q"
+                           class="form-control search-input"
+                           placeholder="Search Products">
+
+                    <button type="submit"
+                            class="btn search-btn w-100 mt-3">
+
+                        Search
+
+                    </button>
+
                 </form>
+
             </div>
 
-            <div class="card p-3">
-                <h5>Categories</h5>
 
-                <ul class="list-group list-group-flush">
+            <!-- CATEGORIES -->
+
+            <div class="sidebar-card">
+
+                <h5 class="sidebar-title">
+                    📂 Categories
+                </h5>
+
+                <ul class="list-group list-group-flush category-list">
 
                     <li class="list-group-item">
-                        <a href="{% url 'products' %}" class="text-decoration-none">
+
+                        <a href="{% url 'products' %}"
+                           class="text-decoration-none">
+
                             All Products
+
                         </a>
+
                     </li>
+
 
                     {% for category in categories %}
+
                     <li class="list-group-item">
-                        <a href="?category={{category.id}}" class="text-decoration-none">
-                            {{category.name}}
+
+                        <a href="?category={{ category.id }}"
+                           class="text-decoration-none">
+
+                            {{ category.name }}
+
                         </a>
+
                     </li>
+
                     {% endfor %}
 
                 </ul>
+
             </div>
 
         </div>
 
-        <!-- PRODUCTS -->
+
+        <!-- PRODUCTS SECTION -->
+
         <div class="col-md-9">
 
+            <!-- HEADING -->
+
             <div class="d-flex justify-content-between align-items-center mb-4">
-                <h2>Products</h2>
-                <span class="badge bg-primary">
+
+                <h2 class="products-heading mb-0">
+                    Products
+                </h2>
+
+                <span class="product-count">
                     {{ products|length }} Products
                 </span>
+
             </div>
+
+
+            <!-- PRODUCT GRID -->
 
             <div class="row g-4">
 
@@ -58,41 +324,65 @@
 
                 {% if product and product.id %}
 
-                <div class="col-md-4">
+                <div class="col-lg-4 col-sm-6">
 
                     <div class="card product-card h-100">
 
-                        <a href="{% url 'product_detail' product.id %}">
+                        <!-- PRODUCT IMAGE -->
+
+                        <a href="{% url 'product_detail' product.id %}"
+                           class="text-decoration-none">
+
                             {% if product.image %}
-                             <img src="{{ product.image.url }}"
-                              class="card-img-top"
-                               style="height:200px; object-fit:contain;">
-                               {% else %}
-                               <div class="text-center p-5 text-muted">
-                                No Image Available
-                             </div>
-                             {% endif %}
-                            
+
+                                <img src="{{ product.image.url }}"
+                                     class="product-image"
+                                     alt="{{ product.name }}">
+
+                            {% else %}
+
+                                <div class="no-image">
+                                    No Image Available
+                                </div>
+
+                            {% endif %}
+
                         </a>
 
-                        <div class="card-body">
 
-                            <h5>{{ product.name }}</h5>
+                        <!-- PRODUCT DETAILS -->
 
-                            <p class="text-muted">{{ product.brand }}</p>
+                        <div class="card-body d-flex flex-column">
 
-                            <h5 class="text-primary">₹{{ product.price }}</h5>
+                            <h5 class="product-name">
+                                {{ product.name }}
+                            </h5>
 
-                            <div class="d-grid gap-2 mt-3">
+                            <p class="product-brand">
+                                {{ product.brand }}
+                            </p>
+
+                            <h5 class="product-price">
+                                ₹{{ product.price }}
+                            </h5>
+
+
+                            <!-- ACTION BUTTONS -->
+
+                            <div class="d-grid gap-2 mt-auto pt-3">
 
                                 <a href="{% url 'add_to_cart' product.id %}"
                                    class="btn btn-cart">
+
                                     🛒 Add To Cart
+
                                 </a>
 
                                 <a href="{% url 'order_now' product.id %}"
                                    class="btn btn-order">
+
                                     ⚡ Order Now
+
                                 </a>
 
                             </div>
@@ -106,9 +396,21 @@
                 {% endif %}
 
                 {% empty %}
-                <div class="col-12 text-center">
-                    <h4>No products found</h4>
+
+                <div class="col-12">
+
+                    <div class="empty-products text-center">
+
+                        <h5>No Products Found</h5>
+
+                        <p class="mb-0">
+                            Try searching with another product name.
+                        </p>
+
+                    </div>
+
                 </div>
+
                 {% endfor %}
 
             </div>
@@ -116,48 +418,7 @@
         </div>
 
     </div>
+
 </div>
-
-<!-- STYLE -->
-<style>
-
-.product-card{
-    border:none;
-    border-radius:15px;
-    overflow:hidden;
-    transition:0.3s;
-}
-
-.product-card:hover{
-    transform:translateY(-5px);
-    box-shadow:0 8px 20px rgba(0,0,0,0.15);
-}
-
-/* SAME HOME PAGE BUTTON STYLE */
-.btn-cart{
-    background: linear-gradient(45deg,#ff6b6b,#3f51b5);
-    color:white;
-    font-weight:600;
-    border:none;
-}
-
-.btn-cart:hover{
-    transform:scale(1.05);
-    color:white;
-}
-
-.btn-order{
-    background: linear-gradient(45deg,#3f51b5,#6a5acd);
-    color:white;
-    font-weight:600;
-    border:none;
-}
-
-.btn-order:hover{
-    transform:scale(1.05);
-    color:white;
-}
-
-</style>
 
 {% endblock %}

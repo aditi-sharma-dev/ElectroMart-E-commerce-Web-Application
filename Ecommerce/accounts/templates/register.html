@@ -1,48 +1,402 @@
-{% extends 'base.html' %}
-{% block content %}
-<div class="container py-5">
-    <div class="row justify-content-center">
-        <div class="col-md-5">
-            <div class="card shadow-lg p-3">
-                <h2 class="text-center mb-3" style="color:#3f51b5;">
-                    Create Account
-                </h2>
-                <form method="POST">
-                    {% csrf_token %}
-                    <div class="mb-3">
-                        <label class="form-label">Name</label>
-                        <input type="text" name="full_name" class="form-control" required>
-                    </div>
-                    <div class="mb-3">
-                        <label class="form-label">Username</label>
-                        <input type="text" name="username" class="form-control" required>
-                    </div>
-                    <div class="mb-3">
-                        <label class="form-label">Email</label>
-                        <input type="email" name="email" class="form-control" required>
-                    </div>
-                      <div class="mb-3">
-                        <label class="form-label">Password</label>
-                        <input type="password" name="password" class="form-control" required>
-                    </div>
-                      <div class="mb-3">
-                        <label class="form-label">Confirm Password</label>
-                        <input type="password" name="confirm_password" class="form-control" required>
-                    </div>
-                    <div class="d-grid">
-                        <button type="submit" class="btn gradient-btn">
-                            Register
-                        </button>
-                    </div>
-                </form>
-            <p class="text-center mt-3">
-                Already have an account ? <a href="{% url 'login_user' %}">
-                    Login
-                </a>
-            </p>
-        </div>
-    </div>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Create Account | ElectroMart</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            min-height: 100vh;
+            background: #f4f5fb;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 15px;
+        }
+
+        .register-wrapper {
+            width: 100%;
+            max-width: 900px;
+            background: #fff;
+            display: flex;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 12px 40px rgba(35, 30, 90, 0.12);
+        }
+
+        .left-panel {
+            width: 40%;
+            background: linear-gradient(145deg, #ff4d94, #7b2ff7);
+            color: white;
+            padding: 35px 30px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .brand {
+            font-size: 25px;
+            font-weight: 800;
+            margin-bottom: 30px;
+        }
+
+        .brand span {
+            color: #ffe08a;
+        }
+
+        .left-panel h1 {
+            font-size: 27px;
+            font-weight: 700;
+            line-height: 1.4;
+            margin-bottom: 12px;
+        }
+
+        .left-panel p {
+            font-size: 12px;
+            line-height: 1.8;
+            color: rgba(255,255,255,0.9);
+        }
+
+        .shopping-icon {
+            font-size: 65px;
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .tagline {
+            font-size: 11px;
+            text-align: center;
+            margin-top: 12px;
+        }
+
+        .right-panel {
+            width: 60%;
+            padding: 25px 45px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .form-heading {
+            font-size: 24px;
+            font-weight: 700;
+            color: #29264b;
+            margin-bottom: 4px;
+        }
+
+        .subtitle {
+            color: #888;
+            font-size: 12px;
+            margin-bottom: 15px;
+        }
+
+        .form-label {
+            font-size: 12px;
+            font-weight: 600;
+            color: #444;
+            margin-bottom: 4px;
+        }
+
+        .form-control {
+            height: 39px;
+            border: 1px solid #e2e2ed;
+            border-radius: 8px;
+            font-size: 12px;
+            padding: 7px 12px;
+        }
+
+        .form-control:focus {
+            border-color: #7b2ff7;
+            box-shadow: 0 0 0 3px rgba(123,47,247,0.10);
+        }
+
+        .password-box {
+            position: relative;
+        }
+
+        .toggle-password {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            border: none;
+            background: none;
+            color: #7b2ff7;
+            font-size: 11px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .password-box input {
+            padding-right: 60px;
+        }
+
+        .register-btn {
+            width: 100%;
+            height: 42px;
+            border: none;
+            border-radius: 8px;
+            color: white;
+            font-size: 13px;
+            font-weight: 600;
+            background: linear-gradient(90deg, #ff4d94, #7b2ff7);
+            transition: 0.3s;
+        }
+
+        .register-btn:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+        }
+
+        .login-link {
+            text-align: center;
+            font-size: 12px;
+            margin-top: 14px;
+            color: #777;
+        }
+
+        .login-link a {
+            color: #7b2ff7;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .login-link a:hover {
+            text-decoration: underline;
+        }
+
+        .alert {
+            font-size: 11px;
+            padding: 7px 10px;
+            margin-bottom: 10px;
+        }
+
+        @media(max-width: 768px) {
+            .register-wrapper {
+                max-width: 450px;
+            }
+
+            .left-panel {
+                display: none;
+            }
+
+            .right-panel {
+                width: 100%;
+                padding: 30px 25px;
+            }
+        }
+
+        @media(max-width: 400px) {
+            body {
+                padding: 10px;
+            }
+
+            .right-panel {
+                padding: 25px 18px;
+            }
+
+            .form-heading {
+                font-size: 22px;
+            }
+        }
+
+        @media(max-height: 750px) and (min-width: 769px) {
+            .register-wrapper {
+                max-width: 850px;
+            }
+
+            .left-panel {
+                padding: 25px;
+            }
+
+            .right-panel {
+                padding: 18px 40px;
+            }
+
+            .brand {
+                margin-bottom: 20px;
+            }
+
+            .left-panel h1 {
+                font-size: 24px;
+            }
+
+            .shopping-icon {
+                font-size: 55px;
+                margin-top: 12px;
+            }
+
+            .subtitle {
+                margin-bottom: 10px;
+            }
+
+            .form-control {
+                height: 36px;
+            }
+
+            .register-btn {
+                height: 39px;
+            }
+
+            .login-link {
+                margin-top: 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="register-wrapper">
+
+    <div class="left-panel">
+
+        
+            <div class="brand">
+    Electro<span>Mart</span>
 </div>
+       
+
+        <h1>Shop Smart.<br>Live Better.</h1>
+
+        <p>
+            Discover the latest electronics, explore amazing products
+            and enjoy a better shopping experience with ElectroMart.
+        </p>
+
+        <div class="shopping-icon">
+            🛒
+        </div>
+
+        <div class="tagline">
+            Your One-Stop Electronics Shopping Destination
+        </div>
+
+    </div>
+
+    <div class="right-panel">
+
+        <h2 class="form-heading">Create Account</h2>
+
+        <p class="subtitle">
+            Join ElectroMart and start shopping today!
+        </p>
+
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert alert-{{ message.tags }} alert-dismissible fade show">
+                    {{ message }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <div class="mb-2">
+                <label class="form-label">Full Name</label>
+                <input type="text"
+                       name="full_name"
+                       class="form-control"
+                       placeholder="Enter your full name"
+                       required>
+            </div>
+
+            <div class="mb-2">
+                <label class="form-label">Email Address</label>
+                <input type="email"
+                       name="email"
+                       class="form-control"
+                       placeholder="Enter your email address"
+                       required>
+            </div>
+
+            <div class="mb-2">
+                <label class="form-label">Password</label>
+
+                <div class="password-box">
+                    <input type="password"
+                           name="password"
+                           id="password"
+                           class="form-control"
+                           placeholder="Create a password"
+                           required>
+
+                    <button type="button"
+                            class="toggle-password"
+                            onclick="togglePassword('password', this)">
+                        Show
+                    </button>
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Confirm Password</label>
+
+                <div class="password-box">
+                    <input type="password"
+                           name="confirm_password"
+                           id="confirm_password"
+                           class="form-control"
+                           placeholder="Confirm your password"
+                           required>
+
+                    <button type="button"
+                            class="toggle-password"
+                            onclick="togglePassword('confirm_password', this)">
+                        Show
+                    </button>
+                </div>
+            </div>
+
+            <button type="submit" class="register-btn">
+                Create My Account →
+            </button>
+
+        </form>
+
+        <p class="login-link">
+            Already have an account?
+            <a href="{% url 'login_user' %}">
+                Login Here
+            </a>
+        </p>
+
+    </div>
+
 </div>
 
-{% endblock %}
+<script>
+    function togglePassword(id, button) {
+
+        const input = document.getElementById(id);
+
+        if (input.type === "password") {
+            input.type = "text";
+            button.innerText = "Hide";
+        }
+        else {
+            input.type = "password";
+            button.innerText = "Show";
+        }
+    }
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

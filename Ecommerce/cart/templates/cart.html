@@ -1,120 +1,413 @@
 {% extends 'base.html' %}
 {% block content %}
 
-<div class="container py-5">
+<style>
 
-    <h2 class="mb-4">My Cart</h2>
+/* MAIN WRAPPER */
+.cart-wrapper {
+    padding-top: 35px;
+    padding-bottom: 45px;
+}
+
+/* HEADING */
+.cart-heading {
+    font-size: 27px;
+    font-weight: 700;
+    color: #29264b;
+    margin-bottom: 25px;
+}
+
+/* CART CARD */
+.cart-card {
+    background: white;
+    border: none;
+    border-radius: 16px;
+    padding: 22px;
+    box-shadow: 0 5px 20px rgba(0,0,0,.06);
+}
+
+/* TABLE */
+.cart-table {
+    vertical-align: middle;
+    margin-bottom: 0;
+}
+
+.cart-table thead th {
+    background: #f6f6fb;
+    color: #444;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 15px 12px;
+    white-space: nowrap;
+    border-bottom: 1px solid #eaeaf2;
+}
+
+.cart-table tbody td {
+    padding: 16px 12px;
+    font-size: 13px;
+    color: #555;
+    border-bottom: 1px solid #f0f0f5;
+}
+
+.cart-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* CHECKBOX */
+.product-check {
+    width: 19px;
+    height: 19px;
+    cursor: pointer;
+    accent-color: #7b2ff7;
+}
+
+/* PRODUCT IMAGE */
+.cart-product-image {
+    width: 65px;
+    height: 65px;
+    object-fit: contain;
+    background: #f8f9fc;
+    border-radius: 10px;
+    padding: 5px;
+}
+
+/* PRODUCT NAME */
+.cart-product-name {
+    color: #29264b;
+    font-weight: 600;
+}
+
+/* PRICE */
+.cart-price {
+    color: #3f51b5;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+/* QUANTITY */
+.quantity-control {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.quantity-btn {
+    width: 29px;
+    height: 29px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    border-radius: 7px;
+    background: #f0edff;
+    color: #673ab7;
+    font-weight: 700;
+    text-decoration: none;
+    transition: .2s;
+}
+
+.quantity-btn:hover {
+    background: #7b2ff7;
+    color: white;
+}
+
+.quantity-value {
+    font-weight: 600;
+    color: #333;
+    min-width: 15px;
+    text-align: center;
+}
+
+/* REMOVE BUTTON */
+.remove-btn {
+    background: #fff0f0;
+    color: #e74c3c;
+    border: none;
+    border-radius: 7px;
+    padding: 7px 12px;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: .2s;
+    white-space: nowrap;
+}
+
+.remove-btn:hover {
+    background: #e74c3c;
+    color: white;
+}
+
+/* GRAND TOTAL */
+.cart-summary {
+    background: #f8f7ff;
+    border-radius: 12px;
+    padding: 20px;
+    margin-top: 22px;
+}
+
+.total-label {
+    font-size: 14px;
+    color: #666;
+    font-weight: 600;
+}
+
+.total-amount {
+    font-size: 25px;
+    font-weight: 700;
+    color: #3f51b5;
+}
+
+/* CHECKOUT BUTTON */
+.checkout-btn {
+    background: linear-gradient(45deg,#ff6b6b,#3f51b5);
+    color: white;
+    border: none;
+    border-radius: 9px;
+    padding: 11px 24px;
+    font-size: 13px;
+    font-weight: 600;
+    transition: .3s;
+}
+
+.checkout-btn:hover {
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(63,81,181,.25);
+}
+
+/* EMPTY CART */
+.empty-cart {
+    background: white;
+    border: none;
+    border-radius: 15px;
+    padding: 45px 20px;
+    text-align: center;
+    box-shadow: 0 5px 18px rgba(0,0,0,.05);
+}
+
+.empty-cart h4 {
+    color: #29264b;
+    font-weight: 700;
+}
+
+.empty-cart p {
+    color: #888;
+    font-size: 14px;
+}
+
+/* MOBILE RESPONSIVE */
+@media(max-width: 767px) {
+
+    .cart-wrapper {
+        padding-top: 22px;
+    }
+
+    .cart-heading {
+        font-size: 23px;
+    }
+
+    .cart-card {
+        padding: 12px;
+    }
+
+    .cart-table {
+        min-width: 750px;
+    }
+
+    .cart-summary {
+        text-align: center;
+    }
+
+    .checkout-btn {
+        width: 100%;
+        margin-top: 12px;
+    }
+
+}
+
+</style>
+
+
+<div class="container cart-wrapper">
+
+    <h2 class="cart-heading">
+        🛒 My Cart
+    </h2>
+
 
     {% if cart_items %}
 
-    <form method="POST" action="{% url 'checkout' %}" id="cartForm">
+    <form method="POST"
+          action="{% url 'checkout' %}"
+          id="cartForm">
+
         {% csrf_token %}
 
-        <div class="card shadow-sm p-4">
 
-            <table class="table align-middle">
+        <div class="cart-card">
 
-                <thead>
-                    <tr>
-                        <th>Select</th>
-                        <th>Image</th>
-                        <th>Product</th>
-                        <th>Price</th>
-                        <th>Quantity</th>
-                        <th>Total</th>
-                        <th>Action</th>
-                    </tr>
-                </thead>
+            <!-- CART TABLE -->
 
-                <tbody>
+            <div class="table-responsive">
 
-                    {% for item in cart_items %}
+                <table class="table cart-table">
 
-                    <tr>
+                    <thead>
 
-                        <!-- SELECT -->
-                        <td>
-                            <input type="checkbox"
-                                   name="selected_items"
-                                   value="{{ item.id }}"
-                                   class="form-check-input product-check"
-                                   data-total="{{ item.total_price }}"
-                                   style="width:20px;height:20px;">
-                        </td>
+                        <tr>
+                            <th>Select</th>
+                            <th>Image</th>
+                            <th>Product</th>
+                            <th>Price</th>
+                            <th>Quantity</th>
+                            <th>Total</th>
+                            <th>Action</th>
+                        </tr>
 
-                        <!-- IMAGE -->
-                        <td>
-                            {% if item.product.image %}
-                            <img src="{{ item.product.image.url }}"
-                                 width="80"
-                                 height="80"
-                                 style="object-fit:cover;border-radius:10px;">
-                            {% else %}
-                            <span>No Image</span>
-                            {% endif %}
-                        </td>
+                    </thead>
 
-                        <!-- PRODUCT -->
-                        <td>
-                            {{ item.product.name }}
-                        </td>
 
-                        <!-- PRICE -->
-                        <td>
-                            ₹{{ item.product.price }}
-                        </td>
+                    <tbody>
 
-                        <!-- QUANTITY -->
-                        <td>
+                        {% for item in cart_items %}
 
-                            <a href="{% url 'decrease_quantity' item.id %}"
-                               class="btn btn-sm btn-secondary">
-                                -
-                            </a>
+                        <tr>
 
-                            <span class="mx-2">
-                                {{ item.quantity }}
-                            </span>
+                            <!-- SELECT -->
 
-                            <a href="{% url 'increase_quantity' item.id %}"
-                               class="btn btn-sm btn-secondary">
-                                +
-                            </a>
+                            <td>
 
-                        </td>
+                                <input type="checkbox"
+                                       name="selected_items"
+                                       value="{{ item.id }}"
+                                       class="form-check-input product-check"
+                                       data-total="{{ item.total_price }}">
 
-                        <!-- TOTAL -->
-                        <td>
-                            ₹{{ item.total_price }}
-                        </td>
+                            </td>
 
-                        <!-- REMOVE -->
-                        <td>
-                            <a href="{% url 'remove_cart_item' item.id %}"
-                               class="btn btn-sm btn-danger">
-                                Remove
-                            </a>
-                        </td>
 
-                    </tr>
+                            <!-- IMAGE -->
 
-                    {% endfor %}
+                            <td>
 
-                </tbody>
+                                {% if item.product.image %}
 
-            </table>
+                                    <img src="{{ item.product.image.url }}"
+                                         class="cart-product-image"
+                                         alt="{{ item.product.name }}">
 
-            <div class="text-end mt-3">
+                                {% else %}
 
-                <h4>
-                    Grand Total:
-                    ₹<span id="grandTotal">0.00</span>
-                </h4>
+                                    <span class="text-muted">
+                                        No Image
+                                    </span>
 
-                <button type="submit"
-                        class="btn btn-primary mt-2">
-                    Proceed To Checkout
-                </button>
+                                {% endif %}
+
+                            </td>
+
+
+                            <!-- PRODUCT -->
+
+                            <td>
+
+                                <span class="cart-product-name">
+                                    {{ item.product.name }}
+                                </span>
+
+                            </td>
+
+
+                            <!-- PRICE -->
+
+                            <td class="cart-price">
+                                ₹{{ item.product.price }}
+                            </td>
+
+
+                            <!-- QUANTITY -->
+
+                            <td>
+
+                                <div class="quantity-control">
+
+                                    <a href="{% url 'decrease_quantity' item.id %}"
+                                       class="quantity-btn">
+                                        −
+                                    </a>
+
+                                    <span class="quantity-value">
+                                        {{ item.quantity }}
+                                    </span>
+
+                                    <a href="{% url 'increase_quantity' item.id %}"
+                                       class="quantity-btn">
+                                        +
+                                    </a>
+
+                                </div>
+
+                            </td>
+
+
+                            <!-- TOTAL -->
+
+                            <td class="cart-price">
+                                ₹{{ item.total_price }}
+                            </td>
+
+
+                            <!-- REMOVE -->
+
+                            <td>
+
+                                <a href="{% url 'remove_cart_item' item.id %}"
+                                   class="remove-btn">
+
+                                    Remove
+
+                                </a>
+
+                            </td>
+
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+
+            <!-- CART SUMMARY -->
+
+            <div class="cart-summary">
+
+                <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+
+                    <div>
+
+                        <div class="total-label">
+                            Selected Products Grand Total
+                        </div>
+
+                        <div class="total-amount">
+                            ₹<span id="grandTotal">0.00</span>
+                        </div>
+
+                    </div>
+
+
+                    <button type="submit"
+                            class="btn checkout-btn">
+
+                        Proceed To Checkout →
+
+                    </button>
+
+                </div>
 
             </div>
 
@@ -122,21 +415,38 @@
 
     </form>
 
+
     {% else %}
 
-    <div class="alert alert-info text-center">
-        Your cart is empty.
+
+    <!-- EMPTY CART -->
+
+    <div class="empty-cart">
+
+        <h4>
+            Your Cart is Empty
+        </h4>
+
+        <p class="mb-0">
+            Add some products to your cart to continue shopping.
+        </p>
+
     </div>
+
 
     {% endif %}
 
 </div>
 
 
+<!-- CART JAVASCRIPT -->
+
 <script>
 
 const checkboxes = document.querySelectorAll('.product-check');
 const grandTotal = document.getElementById('grandTotal');
+const cartForm = document.getElementById('cartForm');
+
 
 function updateTotal() {
 
@@ -145,31 +455,44 @@ function updateTotal() {
     checkboxes.forEach(function(checkbox) {
 
         if (checkbox.checked) {
+
             total += parseFloat(checkbox.dataset.total);
+
         }
 
     });
 
     grandTotal.innerText = total.toFixed(2);
+
 }
 
+
 checkboxes.forEach(function(checkbox) {
+
     checkbox.addEventListener('change', updateTotal);
-});
-
-
-document.getElementById('cartForm').addEventListener('submit', function(event) {
-
-    let selected = document.querySelectorAll(
-        '.product-check:checked'
-    );
-
-    if (selected.length === 0) {
-        event.preventDefault();
-        alert('Please select at least one product.');
-    }
 
 });
+
+
+if (cartForm) {
+
+    cartForm.addEventListener('submit', function(event) {
+
+        let selected = document.querySelectorAll(
+            '.product-check:checked'
+        );
+
+        if (selected.length === 0) {
+
+            event.preventDefault();
+
+            alert('Please select at least one product.');
+
+        }
+
+    });
+
+}
 
 </script>
 

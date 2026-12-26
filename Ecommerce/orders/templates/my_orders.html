@@ -2,33 +2,238 @@
 
 {% block content %}
 
-<div class="container py-5">
+<style>
 
-    <h2 class="fw-bold mb-4">
-        My Orders
+/* MAIN WRAPPER */
+.orders-wrapper {
+    max-width: 1050px;
+    margin: auto;
+    padding-top: 35px;
+    padding-bottom: 45px;
+}
+
+/* PAGE HEADING */
+.orders-heading {
+    color: #29264b;
+    font-size: 27px;
+    font-weight: 700;
+    margin-bottom: 25px;
+}
+
+/* ORDER CARD */
+.order-card {
+    background: white;
+    border: none;
+    border-radius: 15px;
+    overflow: hidden;
+    margin-bottom: 25px;
+    box-shadow: 0 4px 15px rgba(0,0,0,.06);
+}
+
+/* ORDER HEADER */
+.order-header {
+    background: #f8f7ff;
+    padding: 17px 22px;
+    border-bottom: 1px solid #eeeaf8;
+}
+
+.order-number {
+    color: #29264b;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.order-date {
+    color: #888;
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+/* STATUS */
+.order-status {
+    background: #fff1d6;
+    color: #9a6800;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 8px 14px;
+    border-radius: 20px;
+}
+
+/* ORDER BODY */
+.order-body {
+    padding: 22px;
+}
+
+/* PRODUCT ROW */
+.order-product-row {
+    padding: 15px 0;
+    border-bottom: 1px solid #f0f0f5;
+}
+
+.order-product-row:first-child {
+    padding-top: 0;
+}
+
+.order-product-row:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+/* PRODUCT IMAGE */
+.order-product-image {
+    width: 85px;
+    height: 85px;
+    object-fit: contain;
+    background: #f8f9fc;
+    border-radius: 10px;
+    padding: 7px;
+}
+
+/* PRODUCT DETAILS */
+.order-product-name {
+    color: #29264b;
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+.order-product-brand {
+    color: #888;
+    font-size: 12px;
+    margin-bottom: 0;
+}
+
+/* ITEM DETAILS */
+.item-label {
+    color: #999;
+    font-size: 11px;
+    margin-bottom: 5px;
+}
+
+.item-value {
+    color: #444;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* ITEM TOTAL */
+.item-total {
+    color: #3f51b5;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+/* ORDER SUMMARY */
+.order-summary {
+    background: #f8f7ff;
+    border-radius: 10px;
+    padding: 15px 18px;
+    margin-top: 22px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.order-total-label {
+    color: #555;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.order-total-price {
+    color: #3f51b5;
+    font-size: 22px;
+    font-weight: 700;
+}
+
+/* EMPTY ORDERS */
+.empty-orders {
+    background: white;
+    border-radius: 15px;
+    padding: 45px 20px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0,0,0,.05);
+}
+
+.empty-orders h5 {
+    color: #29264b;
+    font-weight: 700;
+}
+
+.empty-orders p {
+    color: #888;
+    font-size: 13px;
+}
+
+/* RESPONSIVE */
+@media(max-width: 767px) {
+
+    .orders-wrapper {
+        padding-top: 22px;
+    }
+
+    .orders-heading {
+        font-size: 23px;
+    }
+
+    .order-header {
+        padding: 15px;
+    }
+
+    .order-body {
+        padding: 16px;
+    }
+
+    .order-product-image {
+        width: 75px;
+        height: 75px;
+        margin-bottom: 12px;
+    }
+
+    .order-summary {
+        gap: 10px;
+    }
+
+    .order-total-price {
+        font-size: 19px;
+    }
+
+}
+
+</style>
+
+
+<div class="container orders-wrapper">
+
+    <!-- PAGE HEADING -->
+
+    <h2 class="orders-heading">
+        📦 My Orders
     </h2>
+
 
     {% for order in orders %}
 
-    <div class="card mb-4">
+    <div class="order-card">
 
         <!-- ORDER HEADER -->
 
-        <div class="card-header bg-light d-flex justify-content-between">
+        <div class="order-header d-flex justify-content-between align-items-center flex-wrap gap-3">
 
             <div>
-                <strong>
+
+                <div class="order-number">
                     Order #{{ order.id }}
-                </strong>
+                </div>
 
-                <br>
-
-                <small class="text-muted">
+                <div class="order-date">
                     {{ order.created_at|date:"d M Y, h:i A" }}
-                </small>
+                </div>
+
             </div>
 
-            <span class="badge bg-warning text-dark align-self-center">
+
+            <span class="badge order-status">
                 {{ order.status }}
             </span>
 
@@ -37,91 +242,89 @@
 
         <!-- ORDER ITEMS -->
 
-        <div class="card-body">
+        <div class="order-body">
 
             {% for item in order.orderitem_set.all %}
 
-            <div class="row align-items-center border-bottom pb-3 mb-3">
+            <div class="row align-items-center order-product-row">
 
                 <!-- IMAGE -->
 
-                <div class="col-md-2 text-center">
+                <div class="col-md-2 col-4 text-center">
 
                     {% if item.product.image %}
 
-                    <img src="{{ item.product.image.url }}"
-                         class="img-fluid rounded"
-                         style="height:90px; width:100%; object-fit:contain;">
+                        <img src="{{ item.product.image.url }}"
+                             class="order-product-image"
+                             alt="{{ item.product.name }}">
 
                     {% else %}
 
-                    <span class="text-muted">
-                        No Image
-                    </span>
+                        <div class="order-product-image d-flex align-items-center justify-content-center text-muted small">
+                            No Image
+                        </div>
 
                     {% endif %}
 
                 </div>
 
 
-                <!-- PRODUCT -->
+                <!-- PRODUCT DETAILS -->
 
-                <div class="col-md-4">
+                <div class="col-md-4 col-8">
 
-                    <h6 class="fw-bold mb-1">
+                    <h6 class="order-product-name">
                         {{ item.product.name }}
                     </h6>
 
-                    <small class="text-muted">
+                    <p class="order-product-brand">
                         {{ item.product.brand }}
-                    </small>
+                    </p>
 
                 </div>
 
 
                 <!-- QUANTITY -->
 
-                <div class="col-md-2">
+                <div class="col-md-2 col-4 mt-3 mt-md-0">
 
-                    <small class="text-muted">
+                    <div class="item-label">
                         Quantity
-                    </small>
+                    </div>
 
-                    <br>
-
-                    {{ item.quantity }}
+                    <div class="item-value">
+                        {{ item.quantity }}
+                    </div>
 
                 </div>
 
 
                 <!-- PRICE -->
 
-                <div class="col-md-2">
+                <div class="col-md-2 col-4 mt-3 mt-md-0">
 
-                    <small class="text-muted">
+                    <div class="item-label">
                         Price
-                    </small>
+                    </div>
 
-                    <br>
-
-                    ₹{{ item.price }}
+                    <div class="item-value">
+                        ₹{{ item.price }}
+                    </div>
 
                 </div>
 
 
                 <!-- ITEM TOTAL -->
 
-                <div class="col-md-2">
+                <div class="col-md-2 col-4 mt-3 mt-md-0">
 
-                    <small class="text-muted">
-                        Total
-                    </small>
+                    <div class="item-label">
+                        Item Total
+                    </div>
 
-                    <br>
-
-                    <strong class="text-primary">
-                        ₹₹{{ item.item_total }}
-                    </strong>
+                    <div class="item-total">
+                        ₹{{ item.item_total }}
+                    </div>
 
                 </div>
 
@@ -132,10 +335,14 @@
 
             <!-- ORDER TOTAL -->
 
-            <div class="text-end">
+            <div class="order-summary">
 
-                <strong class="fs-5">
-                    Total: ₹{{ order.total_price }}
+                <span class="order-total-label">
+                    Order Total
+                </span>
+
+                <strong class="order-total-price">
+                    ₹{{ order.total_price }}
                 </strong>
 
             </div>
@@ -144,28 +351,31 @@
 
     </div>
 
+
     {% empty %}
+
 
     <!-- NO ORDERS -->
 
-    <div class="text-center py-5">
+    <div class="empty-orders">
 
         <h5>
             No Orders Found
         </h5>
 
-        <p class="text-muted">
+        <p>
             You haven't placed any orders yet.
         </p>
 
         <a href="{% url 'products' %}"
-           class="btn gradient-btn">
+           class="btn gradient-btn px-4">
 
             Start Shopping
 
         </a>
 
     </div>
+
 
     {% endfor %}
 

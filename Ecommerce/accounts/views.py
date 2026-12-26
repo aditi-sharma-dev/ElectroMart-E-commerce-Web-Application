@@ -11,7 +11,6 @@ def register(request):
     if request.method == "POST":
 
         full_name = request.POST["full_name"]
-        username = request.POST["username"]
         email = request.POST["email"]
         password = request.POST["password"]
         confirm_password = request.POST["confirm_password"]
@@ -20,19 +19,14 @@ def register(request):
             messages.error(request, "Password do not match")
             return redirect("register")
 
-        if User.objects.filter(username=username).exists():
-            messages.error(request, "Username already taken")
-            return redirect("register")
-
-        if User.objects.filter(email=email).exists():
+        if User.objects.filter(email__iexact=email).exists():
             messages.error(request, "Email already registered")
             return redirect("register")
-
         user = User.objects.create_user(
-            username=username,
-            email=email,
-            password=password
-        )
+    username=email,
+    email=email,
+    password=password
+)
 
         user.first_name = full_name
         user.save()
@@ -48,15 +42,18 @@ def register(request):
 def login_user(request):
 
     if request.method == "POST":
-
-        username = request.POST["username"]
+        email = request.POST["email"]
         password = request.POST["password"]
+        user_record = User.objects.filter(email__iexact=email).first()
 
-        user = authenticate(
-            request,
-            username=username,
-            password=password
-        )
+        if user_record:
+           user = authenticate(
+        request,
+        username=user_record.username,
+        password=password
+    )
+        else:
+         user = None
 
         if user is not None:
 
@@ -78,7 +75,7 @@ def login_user(request):
 
         messages.error(
             request,
-            "Invalid username or password"
+            "Invalid email or password"
         )
 
         return redirect("login_user")

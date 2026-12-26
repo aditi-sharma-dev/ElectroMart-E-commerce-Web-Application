@@ -79,6 +79,17 @@ def checkout(request):
             pincode=pincode,
             total_price=total_price
         )
+        # UPDATE USER PROFILE
+        profile, created = Profile.objects.get_or_create(
+        user=request.user
+)
+        profile.phone = phone
+        profile.address = address
+        profile.city = city
+        profile.state = state
+        profile.pincode = pincode
+
+        profile.save()
 
 
         # CREATE ORDER ITEMS
@@ -94,6 +105,7 @@ def checkout(request):
 
             item.product.stock -= item.quantity
             item.product.save()
+            
 
 
         cart_items.delete()
